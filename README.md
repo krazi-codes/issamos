@@ -2,7 +2,7 @@
 
 Current portfolio source, including the waving welcome animation and the IssamOS desktop at `/os`.
 
-Live site: https://issamahmad.lovable.app
+Live site: issamos.vercel.app
 
 ## Development
 
