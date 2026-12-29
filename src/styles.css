@@ -1,0 +1,307 @@
+/*
+ * Tailwind v4 entry. Keep every @import at the top. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — warm paper, near-black ink panels and one signal accent.
+ */
+@theme inline {
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 14px);
+  --radius-4xl: calc(var(--radius) + 20px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-signal: var(--signal);
+  --color-available: var(--available);
+
+  --color-chart-1: var(--signal);
+  --color-chart-2: var(--foreground);
+  --color-chart-3: var(--muted-foreground);
+  --color-chart-4: var(--surface-raised);
+  --color-chart-5: var(--border);
+  --color-sidebar: var(--card);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-accent: var(--muted);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-pulse-glow: pulse-glow 3.2s ease-in-out infinite;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.985 0.004 90);
+  --foreground: oklch(0.21 0.012 265);
+  --surface: oklch(0.965 0.005 90);
+  --surface-raised: oklch(0.935 0.006 90);
+  --primary: oklch(0.21 0.012 265);
+  --primary-foreground: oklch(0.985 0.004 90);
+  --muted-foreground: oklch(0.45 0.012 265);
+  --border: oklch(0.885 0.006 90);
+  --signal: oklch(0.44 0.13 125);
+  --available: oklch(0.6 0.15 150);
+  --destructive: oklch(0.52 0.2 27);
+  --destructive-foreground: oklch(0.985 0.004 90);
+
+  /* Dark "ink" panels used for project visuals and the contact block. */
+  --ink: oklch(0.2 0.014 265);
+  --ink-surface: oklch(0.255 0.015 265);
+  --ink-surface-raised: oklch(0.31 0.016 265);
+  --ink-foreground: oklch(0.97 0.004 90);
+  --ink-muted: oklch(0.76 0.012 265);
+  --ink-border: oklch(0.34 0.015 265);
+  --ink-signal: oklch(0.9 0.22 125);
+
+  /* Fruit Ninja palette. */
+  --fruit-apple: oklch(0.63 0.21 28);
+  --fruit-orange: oklch(0.78 0.16 65);
+  --fruit-melon: oklch(0.74 0.15 145);
+  --fruit-leaf: oklch(0.48 0.11 145);
+  --scene-paper: oklch(0.97 0.004 90);
+  --scene-ink: oklch(0.2 0.014 265);
+
+  --shadow-card: 0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --background: oklch(0.17 0.012 265);
+  --foreground: oklch(0.96 0.004 90);
+  --surface: oklch(0.205 0.013 265);
+  --surface-raised: oklch(0.25 0.014 265);
+  --primary: oklch(0.96 0.004 90);
+  --primary-foreground: oklch(0.17 0.012 265);
+  --muted-foreground: oklch(0.74 0.012 265);
+  --border: oklch(0.3 0.014 265);
+  --signal: oklch(0.9 0.22 125);
+  --available: oklch(0.74 0.16 150);
+  --destructive: oklch(0.7 0.17 27);
+  --destructive-foreground: oklch(0.17 0.012 265);
+  --ink: oklch(0.135 0.012 265);
+  --ink-surface: oklch(0.185 0.013 265);
+  --ink-surface-raised: oklch(0.235 0.014 265);
+  --ink-border: oklch(0.29 0.014 265);
+  color-scheme: dark;
+}
+
+/* Inside an ink panel the ordinary tokens flip, so shared components just work. */
+.ink-scope {
+  --background: var(--ink);
+  --foreground: var(--ink-foreground);
+  --surface: var(--ink-surface);
+  --surface-raised: var(--ink-surface-raised);
+  --primary: var(--ink-foreground);
+  --primary-foreground: var(--ink);
+  --muted-foreground: var(--ink-muted);
+  --border: var(--ink-border);
+  --signal: var(--ink-signal);
+  --destructive: oklch(0.74 0.16 27);
+  background-color: var(--ink);
+  color: var(--ink-foreground);
+  color-scheme: dark;
+}
+
+/* Tokens derived from the ones above, resolved wherever the palette is set. */
+:root,
+.ink-scope {
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--surface-raised);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface-raised);
+  --accent: var(--surface-raised);
+  --accent-foreground: var(--foreground);
+  --input: var(--border);
+  --ring: var(--signal);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  ::selection {
+    background: var(--signal);
+    color: var(--background);
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility glass {
+  background: var(--background);
+  border: 1px solid var(--border);
+}
+
+@utility border-tech {
+  border: 1px solid var(--foreground);
+  background: var(--surface);
+}
+
+/* Small uppercase mono label used above headings and in fact sheets. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* Scroll-driven reveal where supported; content stays visible elsewhere. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+@keyframes wave {
+  from { transform: scaleY(0.4); }
+  to { transform: scaleY(1); }
+}
+
+/* Project waveform: moves only while its case study is hovered. */
+@media (prefers-reduced-motion: no-preference) {
+  .case-study:hover .wave-bar {
+    animation: wave 0.8s ease-in-out infinite alternate;
+    animation-delay: var(--wave-delay, 0s);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .animate-float, .animate-spin-slow, .animate-pulse-glow {
+    animation: none;
+  }
+}
+
+/* Fruit Ninja arena. */
+.fruit-arena { background: var(--scene-ink); touch-action: none; cursor: crosshair; }
+.fruit-overlay { background: color-mix(in oklab, var(--scene-ink) 92%, transparent); color: var(--scene-paper); }
+.fruit-hud { background: var(--scene-ink); color: var(--scene-paper); }
+.pixel-fruit { position: absolute; width: 8%; aspect-ratio: 1; transform: translate(-50%, -50%); clip-path: polygon(25% 0, 75% 0, 75% 12%, 88% 12%, 88% 25%, 100% 25%, 100% 75%, 88% 75%, 88% 88%, 75% 88%, 75% 100%, 25% 100%, 25% 88%, 12% 88%, 12% 75%, 0 75%, 0 25%, 12% 25%, 12% 12%, 25% 12%); pointer-events: none; }
+.pixel-fruit-apple { background: var(--fruit-apple); }
+.pixel-fruit-orange { background: var(--fruit-orange); }
+.pixel-fruit-melon { background: var(--fruit-melon); background-image: repeating-linear-gradient(90deg, transparent 0 10px, var(--fruit-leaf) 10px 14px); }
+.pixel-fruit-bomb { background: var(--scene-ink); border: 6px solid var(--scene-paper); }
+.pixel-fruit span { position: absolute; left: 25%; top: 22%; width: 16%; height: 25%; background: var(--scene-paper); opacity: 0.75; }
+.pixel-fruit-bomb span { background: var(--fruit-apple); left: 40%; top: 10%; width: 20%; height: 20%; opacity: 1; }
+
+
+/* Original waving-portfolio direction: cream, scarlet, condensed lettering. */
+.bold-portfolio { overflow: clip; --signal: oklch(0.52 0.2 27); }
+.bold-portfolio .ink-scope { --signal: oklch(0.76 0.14 27); }
+:root[data-theme="dark"] .bold-portfolio { --signal: oklch(0.76 0.14 27); }
+.bold-portfolio header .bg-primary, .bold-portfolio a.bg-primary { background: var(--signal); color: var(--background); }
+.bold-portfolio #work > div:first-child { max-width: 900px; }
+.bold-portfolio #work h2 { font-size: clamp(36px, 6vw, 76px); }
+.bold-portfolio .case-study { border-top: 1px solid var(--border); padding-top: 32px; }
+.bold-portfolio .case-study h3 { font-size: clamp(40px, 5vw, 68px); }
+.bold-portfolio #contact h2 { color: var(--signal); }
+.waving-opening { position: relative; min-height: 660px; display: flex; flex-direction: column; justify-content: space-between; padding-block: 26px; isolation: isolate; }
+.waving-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.waving-main { position: relative; text-align: center; padding: 48px 0; }
+.handwritten { font-family: "Caveat", cursive; font-weight: 500; }
+.hello { font-size: clamp(28px, 4vw, 46px); transform: rotate(-5deg); margin-bottom: 20px; }
+.waving-title { font-family: "Barlow Condensed", sans-serif; font-size: clamp(82px, 14vw, 174px); font-weight: 700; letter-spacing: -.015em; line-height: .85; display: grid; gap: 12px; }
+.title-outline { color: transparent; -webkit-text-stroke: 1.5px var(--signal); }
+.title-outline span { -webkit-text-stroke: 0; }
+.signature { position: relative; color: var(--signal); font-size: clamp(28px, 4vw, 48px); transform: rotate(-6deg); margin-top: 10px; }
+.waving-bottom { display: flex; justify-content: space-between; align-items: center; gap: 32px; border-top: 1px solid var(--border); padding-top: 24px; }
+.waving-cta { display: inline-flex; align-items: center; gap: 12px; background: var(--signal); color: var(--background); padding: 14px 22px; border-radius: 100px; font-size: 14px; font-weight: 600; transition: transform 180ms; }
+.waving-cta:hover { transform: rotate(-3deg); }
+.character-intro { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: clamp(8px, 3vw, 42px); pointer-events: none; }
+.welcome-man { width: clamp(130px, 21vw, 230px); flex-shrink: 0; overflow: visible; }
+.welcome-arm { transform-box: view-box; transform-origin: 163px 151px; }
+.intro-word { font-family: "Barlow Condensed", sans-serif; font-size: clamp(70px, 11vw, 140px); font-weight: 500; line-height: .88; color: var(--signal); letter-spacing: -.025em; }
+.intro-caption { position: absolute; bottom: 12px; left: 12%; right: 12%; display: flex; justify-content: space-between; color: var(--signal); border-top: 1px solid var(--signal); padding-top: 12px; }
+@keyframes character-to-welcome { 0%,68% { opacity: 1; visibility: visible; transform: scale(1); } 100% { opacity: 0; visibility: hidden; transform: scale(.88) translateY(-14px); } }
+@keyframes welcome-arrive { 0%,72% { opacity: 0; transform: translateY(22px) scale(.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes man-wave { 0%,100% { transform: rotate(0deg); } 25%,75% { transform: rotate(12deg); } 50% { transform: rotate(-9deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .character-intro { animation: character-to-welcome 3.4s cubic-bezier(.22,1,.36,1) both; }
+  .welcome-arm { animation: man-wave .65s ease-in-out .15s 4; }
+  .welcome-reveal { animation: welcome-arrive 3.4s cubic-bezier(.22,1,.36,1) both; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .project-tilt { transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 250ms ease-out; } }
+@media (prefers-reduced-motion: reduce) { .character-intro { display: none; } }
+@media (max-width: 767px) { .waving-opening { min-height: 560px; } .waving-bottom { align-items: flex-start; flex-direction: column; gap: 20px; } .waving-title { font-size: clamp(74px, 17vw, 124px); } .waving-main { padding-block: 40px; } }
